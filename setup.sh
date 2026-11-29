@@ -28,5 +28,7 @@ echo "Using $("$PYTHON" --version) at $PYTHON"
 "$PYTHON" -m venv .venv
 .venv/bin/python -m pip install --quiet --upgrade pip
 .venv/bin/python -m pip install --quiet -r requirements.txt
+# Some Python versions mark .venv hidden; Qt then can't find its cocoa plugin.
+chflags -R nohidden .venv
 echo
 echo "Setup complete. Start Edge Notes with:  ./run.sh"
